@@ -1,0 +1,40 @@
+data:
+  raw_sliced_root: /root/autodl-tmp/ds_fixA_next_strong
+  processed_root:  data1126/processed_strong   # 和 BC 用同一套 processed
+  graphs_root:     data1126/graphs_strong      # 和 BC 用同一套图缓存
+
+  window_T: 300
+  feature_exclude: [DateTime, Symbol, TradingDate, DayRet, RealizedVol, SNR, TrendRegime, LiquidityRegime, MarketState]
+
+  train_date_start: 20250205
+  train_date_end:   20250615
+  val_date_start:   20250616
+  val_date_end:     20250715
+
+env:
+  transaction_cost_bps: 1.0
+  slippage_bps: 2.0
+  risk_penalty: 0.0
+  num_envs: 2        # 👈 新增：并行环境数（从默认可能的 16/32 直接降到 2）
+
+mappo:
+  gamma: 0.99
+  lam: 0.95
+  clip_ratio: 0.2
+  vf_coef: 0.5
+  ent_coef: 0.01
+  lr_actor: 3.0e-4
+  lr_critic: 3.0e-4
+  rollout_steps: 5
+  minibatch: 1
+  updates_per_epoch: 2
+  epochs: 6
+  max_agents_per_batch: 128
+
+device: "cuda"                      # 没 GPU 就改 "cpu"
+
+# 👉 strong 版 MARL 模型输出目录
+save_dir: "outputs1126/marl_strong"
+
+# 👉 从 strong 版 BC 模型初始化
+init_policy: "outputs1126/bc_strong/policy.ckpt"

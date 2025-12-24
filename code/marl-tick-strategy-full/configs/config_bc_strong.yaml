@@ -1,0 +1,43 @@
+data:
+  # 👉 strong 日切片数据根目录（你之前的 --dst）
+  raw_sliced_root: /root/autodl-tmp/ds_fixA_next_strong
+
+  # 👉 strong 专用的预处理输出 & 图缓存目录（放在项目里）
+  processed_root:  data1126/processed_strong
+  graphs_root:     data1126/graphs_strong
+
+  window_T: 300           # 每天取尾部 300 秒作为序列
+  feature_exclude: [DateTime, Symbol, TradingDate, DayRet, RealizedVol, SNR, TrendRegime, LiquidityRegime, MarketState]
+
+  # 👉 行为克隆标签阈值：DayRet > +th → buy, DayRet < -th → sell, 其余 hold
+  action_threshold: 0.0005
+
+  # 👉 你的数据日期：20250205 ~ 20250731
+  #    这里划分：训练 20250205–20250615，验证 20250616–20250715
+  train_date_start: 20250205
+  train_date_end:   20250615
+  val_date_start:   20250616
+  val_date_end:     20250715
+
+graph:
+  mode: corr      # corr / identity / industry（现在用相关图）
+  window_days: 20
+  topk: 5
+
+model:
+  encoder: cnn_lstm
+  d_ms: 16
+  use_graph: true
+  action_dim: 3
+
+train:
+  epochs: 8
+  lr: 3.0e-4
+  weight_decay: 1.0e-4
+  grad_clip: 1.0
+  batch_size: 1          # 一天一个 batch（同一天共用一张图）
+  num_workers: 0
+  device: "cuda"         # 如果没有 GPU 就改成 "cpu"
+
+# 👉 strong 版 BC 模型会存在这里
+save_dir: "outputs1126/bc_strong"

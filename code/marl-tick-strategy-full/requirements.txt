@@ -1,0 +1,15 @@
+torch>=2.2
+torchvision
+torchaudio
+pyyaml
+pandas
+numpy
+pyarrow
+scikit-learn
+umap-learn
+matplotlib
+seaborn
+captum
+tqdm
+# Optional: for production-grade GNN layers, install PyG wheels separately
+# torch-geometric

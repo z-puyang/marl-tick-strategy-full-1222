@@ -1,0 +1,29 @@
+data:
+  raw_sliced_root: data/raw_sliced
+  processed_root:  data/processed
+  graphs_root:     data/graphs
+  window_T: 300
+  feature_exclude: [DateTime, Symbol, TradingDate, DayRet, RealizedVol, SNR, TrendRegime, LiquidityRegime, MarketState]
+  train_date_start: 20240101
+  train_date_end:   20240415
+  val_date_start:   20240416
+  val_date_end:     20240515
+env:
+  transaction_cost_bps: 1.0
+  slippage_bps: 2.0
+  risk_penalty: 0.0
+mappo:
+  gamma: 0.99
+  lam: 0.95
+  clip_ratio: 0.2
+  vf_coef: 0.5
+  ent_coef: 0.01
+  lr_actor: 3.0e-4
+  lr_critic: 3.0e-4
+  rollout_steps: 20
+  minibatch: 1
+  updates_per_epoch: 2
+  epochs: 6
+device: "cpu"
+save_dir: "outputs/marl"
+init_policy: "outputs/bc/policy.ckpt"

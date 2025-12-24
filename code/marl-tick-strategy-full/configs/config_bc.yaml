@@ -1,0 +1,29 @@
+data:
+  raw_sliced_root: data/raw_sliced
+  processed_root:  data/processed
+  graphs_root:     data/graphs
+  window_T: 300           # seconds per day to use (tail chunk)
+  feature_exclude: [DateTime, Symbol, TradingDate, DayRet, RealizedVol, SNR, TrendRegime, LiquidityRegime, MarketState]
+  action_threshold: 0.0005    # BC: sell if DayRet<-th, buy if DayRet>+th, else hold
+  train_date_start: 20240101
+  train_date_end:   20240415
+  val_date_start:   20240416
+  val_date_end:     20240515
+graph:
+  mode: corr      # corr / identity / industry (placeholder)
+  window_days: 20
+  topk: 5
+model:
+  encoder: cnn_lstm
+  d_ms: 16
+  use_graph: true
+  action_dim: 3
+train:
+  epochs: 8
+  lr: 3.0e-4
+  weight_decay: 1.0e-4
+  grad_clip: 1.0
+  batch_size: 1          # one day per batch (same graph per batch)
+  num_workers: 0
+  device: "cpu"
+save_dir: "outputs/bc"
